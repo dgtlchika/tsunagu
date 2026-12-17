@@ -1,0 +1,35 @@
+1
+00:00:00,011 --> 00:00:03,019
+The tsunagu approval gate, demoed with the real code in a dry-run sandbox
+
+2
+00:00:03,019 --> 00:00:08,567
+Server starts with the write guard on, using a copy of the production DB
+
+3
+00:00:08,567 --> 00:00:12,610
+Two outward-facing publish jobs are submitted, declared as WRITE jobs
+
+4
+00:00:12,610 --> 00:00:16,587
+A worker claims both jobs, then goes silent: the outcome is unknown
+
+5
+00:00:16,587 --> 00:00:28,080
+The write guard parks both in HOLD for reconciliation - no automatic re-run
+
+6
+00:00:28,080 --> 00:00:31,699
+A worker token cannot release a held job (401). Only a human holds the key
+
+7
+00:00:31,699 --> 00:00:35,752
+A human approves with a name and a reason - written to the audit log
+
+8
+00:00:35,752 --> 00:00:39,914
+Only the approved job runs, and the publish is recorded
+
+9
+00:00:39,914 --> 00:00:42,429
+The unapproved job stays in HOLD. Nothing goes out unless a human lets it through
