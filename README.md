@@ -42,7 +42,6 @@ v2 は作者の運用環境で本番稼働しており、これまでに 38,000 
 
 ## リポジトリ構成
 
-- `queue_server.py` — 現行キューの実装スナップショット（v2設計とテストの土台。汎用化フェーズで整理予定）
 - `v2/` — v2 実装（queue_server_v2.py）とその unittest スイート。環境変数フラグで段階移行する
 - `worker/` — ワーカー参加キット。`worker_template.py`（標準ライブラリのみの単一ファイル）と設定テンプレート `worker.env.example`
 - `tools/` — 運用ツール。`scorecard.py` はワーカーごとの成績表を生成する（読み取り専用）
@@ -59,4 +58,4 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-テストは `queue_server.py` をテスト用の一時DB・トークンで起動して実行します（外部サービスは不要）。ジョブ投入→claim→result→done の一連、ワーカーごとの kind 絞り込み、認証エラーを対象にしています。
+テストは v2 実装（`v2/queue_server_v2.py`）をテスト用の一時DB・トークンで起動して実行します（外部サービスは不要）。ジョブ投入→claim→result→done の一連、フェンシング照合、承認ゲート、ワーカーごとの kind 絞り込み、認証エラーを対象にしています。
