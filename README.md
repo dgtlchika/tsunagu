@@ -1,5 +1,10 @@
 # tsunagu
 
+## English summary
+
+**tsunagu** is a pull-based task queue that connects scattered AI workers — paid cloud LLMs, local models, and CLI agents — into a single pipeline. Workers pull jobs whenever they are online (NAT and intermittent connections are fine), and the queue handles capability-based routing, priorities and deadlines, failure detection, and quota awareness. The exit side is strict: anything that leaves the system (posts, publishes, other writes) must pass a human approval gate — a write job whose outcome is unclear is held for human review, never retried automatically. Per-worker scorecards (throughput, latency, failure rate, deadline compliance) provide the evidence for those decisions. In production in the author's environment: 92,208 jobs submitted, 62,868 completed as of 2026-12-22. MIT licensed.
+
+
 バラバラなAIワーカーを、1本のPullキューでうまく繋ぐための仕組みです。
 
 有料AI・ローカルLLM・各種CLIエージェントなど、特性の異なるワーカーが混在する環境で、「誰が・何を・いつまでに処理するか」をキュー側で束ねます。ワーカーがジョブを取りに来る Pull 型を基本に、能力ベースの振り分け、優先度と締切、失敗の検知と再試行、残量（クォータ）を見た振り分け先の調整を目指します。
